@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 回收小幫手</title>
+  <meta name="description" content="載入自己用 Teachable Machine 訓練的模型，拍照或開鏡頭辨識回收物。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>AI 回收小幫手</h1>
+    <p class="subtitle">載入你用 Teachable Machine 訓練的模型，看看它認不認得這是哪一類回收物。</p>
+  </header>
+
+  <main>
+    <!-- 模型設定 -->
+    <section class="panel" aria-labelledby="model-heading">
+      <h2 id="model-heading">1. 載入模型</h2>
+      <form id="model-form" class="model-form">
+        <label for="model-url">模型網址</label>
+        <div class="row">
+          <input id="model-url" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+                 placeholder="https://teachablemachine.withgoogle.com/models/xxxxxxx/">
+          <button type="submit" id="load-btn" class="btn primary">載入</button>
+        </div>
+        <p class="hint">貼上 Teachable Machine 匯出時給的分享連結，或是放在網站裡的模型資料夾路徑（例如 <code>./model/</code>）。網址會記在這台裝置上，下次打開自動載入。</p>
+      </form>
+
+      <div id="model-status" class="status" role="status" aria-live="polite">尚未載入模型</div>
+
+      <div id="model-meta" class="model-meta" hidden>
+        <div class="labels" id="model-labels"></div>
+        <div class="row wrap">
+          <button type="button" id="share-btn" class="btn">複製分享連結</button>
+          <button type="button" id="clear-btn" class="btn ghost">清除記住的網址</button>
+        </div>
+      </div>
+
+      <details id="history" class="history" hidden>
+        <summary>最近用過的模型</summary>
+        <ul id="history-list"></ul>
+      </details>
+    </section>
+
+    <!-- 辨識 -->
+    <section class="panel" aria-labelledby="predict-heading">
+      <h2 id="predict-heading">2. 開始辨識</h2>
+
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-upload" aria-selected="true" aria-controls="pane-upload" class="tab active">上傳照片</button>
+        <button type="button" role="tab" id="tab-camera" aria-selected="false" aria-controls="pane-camera" class="tab">開鏡頭</button>
+      </div>
+
+      <div id="pane-upload" role="tabpanel" aria-labelledby="tab-upload" class="pane">
+        <label id="drop-zone" class="drop-zone" for="file-input">
+          <input id="file-input" type="file" accept="image/*">
+          <img id="preview-img" alt="要辨識的照片" hidden>
+          <span id="drop-text" class="drop-text">點這裡選照片，或把照片拖進來<br><small>手機可以直接拍照</small></span>
+        </label>
+      </div>
+
+      <div id="pane-camera" role="tabpanel" aria-labelledby="tab-camera" class="pane" hidden>
+        <div class="camera-box">
+          <video id="video" playsinline muted></video>
+          <div id="camera-placeholder" class="camera-placeholder">鏡頭尚未開啟</div>
+        </div>
+        <div class="row wrap">
+          <button type="button" id="camera-btn" class="btn primary">開啟鏡頭</button>
+          <button type="button" id="flip-btn" class="btn" hidden>切換前後鏡頭</button>
+        </div>
+        <p class="hint">把東西放在白紙前、對準畫面中間，辨識結果會即時更新。</p>
+      </div>
+
+      <div id="result" class="result" hidden>
+        <div class="top-result">
+          <div id="top-label" class="top-label"></div>
+          <div id="top-prob" class="top-prob"></div>
+        </div>
+        <p id="tip" class="tip" hidden></p>
+        <ul id="bars" class="bars"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    辨識在你的瀏覽器裡進行，照片不會上傳到任何地方。
+  </footer>
+
+  <!-- Teachable Machine 圖片模型需要這兩個版本搭配 -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
