@@ -1,4 +1,4 @@
-/* AI 回收小幫手：載入 Teachable Machine 圖片模型，辨識上傳的照片或鏡頭畫面。 */
+/* AI 辨識實驗室：載入 Teachable Machine 圖片模型，辨識上傳的照片或鏡頭畫面。 */
 (() => {
   'use strict';
 
@@ -7,15 +7,6 @@
   const HISTORY_MAX = 5;
   const UNSURE_BELOW = 0.6;        // 最高機率低於這個值就顯示「不太確定」
   const CAMERA_INTERVAL_MS = 150;  // 鏡頭模式多久辨識一次
-
-  // 類別名稱含這些字時，顯示對應的回收提示
-  const TIPS = [
-    { keys: ['紙', 'paper', 'cardboard'], text: '紙類：攤平、撕掉膠帶。沾到油汙或食物的紙不能回收。' },
-    { keys: ['塑膠', 'plastic', '寶特瓶'], text: '塑膠：倒空、沖洗後壓扁，瓶蓋可以一起回收。' },
-    { keys: ['金屬', 'metal', '鋁', '鐵'], text: '金屬：倒空、沖洗，鋁罐可以壓扁節省空間。' },
-    { keys: ['玻璃', 'glass'], text: '玻璃：倒空、沖洗，瓶蓋拿下來另外回收。破掉的玻璃要包好再丟。' },
-    { keys: ['一般垃圾', 'trash', '垃圾'], text: '這不是回收物，請丟一般垃圾。' },
-  ];
 
   const $ = (id) => document.getElementById(id);
   const el = {
@@ -27,7 +18,7 @@
     paneUpload: $('pane-upload'), paneCamera: $('pane-camera'),
     dropZone: $('drop-zone'), fileInput: $('file-input'), previewImg: $('preview-img'), dropText: $('drop-text'),
     video: $('video'), cameraPlaceholder: $('camera-placeholder'), cameraBtn: $('camera-btn'), flipBtn: $('flip-btn'),
-    result: $('result'), topLabel: $('top-label'), topProb: $('top-prob'), tip: $('tip'), bars: $('bars'),
+    result: $('result'), topLabel: $('top-label'), topProb: $('top-prob'), bars: $('bars'),
   };
 
   let model = null;
@@ -211,10 +202,6 @@
     el.topLabel.classList.toggle('unsure', unsure);
     el.topProb.textContent = unsure ? `只有 ${pct(top.probability)}，AI 不太確定` : `信心 ${pct(top.probability)}`;
 
-    const tip = unsure ? null : findTip(top.className);
-    el.tip.hidden = !tip;
-    if (tip) el.tip.textContent = tip;
-
     // 長條圖：沿用既有的 li，避免鏡頭模式每幀重建 DOM
     while (el.bars.children.length > sorted.length) el.bars.lastChild.remove();
     sorted.forEach((r, i) => {
@@ -231,12 +218,6 @@
   }
 
   const pct = (p) => Math.round(p * 100) + '%';
-
-  function findTip(name) {
-    const n = name.toLowerCase();
-    const hit = TIPS.find((t) => t.keys.some((k) => n.includes(k.toLowerCase())));
-    return hit ? hit.text : null;
-  }
 
   // ---------- 上傳照片 ----------
   function handleFile(file) {

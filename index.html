@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI 回收小幫手</title>
-  <meta name="description" content="載入自己用 Teachable Machine 訓練的模型，拍照或開鏡頭辨識回收物。">
+  <title>AI 辨識實驗室</title>
+  <meta name="description" content="載入自己用 Teachable Machine 訓練的模型，上傳照片或開鏡頭即時辨識。">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
-    <h1>AI 回收小幫手</h1>
-    <p class="subtitle">載入你用 Teachable Machine 訓練的模型，看看它認不認得這是哪一類回收物。</p>
+    <h1>AI 辨識實驗室</h1>
+    <p class="subtitle">載入你用 Teachable Machine 訓練的模型，上傳照片或開鏡頭看看它辨識的結果。</p>
   </header>
 
   <main>
@@ -69,7 +69,7 @@
           <button type="button" id="camera-btn" class="btn primary">開啟鏡頭</button>
           <button type="button" id="flip-btn" class="btn" hidden>切換前後鏡頭</button>
         </div>
-        <p class="hint">把東西放在白紙前、對準畫面中間，辨識結果會即時更新。</p>
+        <p class="hint">把要辨識的目標對準畫面中間，辨識結果會即時更新。</p>
       </div>
 
       <div id="result" class="result" hidden>
@@ -77,7 +77,6 @@
           <div id="top-label" class="top-label"></div>
           <div id="top-prob" class="top-prob"></div>
         </div>
-        <p id="tip" class="tip" hidden></p>
         <ul id="bars" class="bars"></ul>
       </div>
     </section>

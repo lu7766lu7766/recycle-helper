@@ -1,6 +1,6 @@
-# AI 回收小幫手
+# AI 辨識實驗室
 
-載入自己用 [Teachable Machine](https://teachablemachine.withgoogle.com/) 訓練的圖片模型，上傳照片或開鏡頭，辨識這是哪一類回收物。純前端（HTML、CSS、vanilla JS），不需要後端，辨識在瀏覽器裡用 TensorFlow.js 執行，照片不會上傳。
+載入自己用 [Teachable Machine](https://teachablemachine.withgoogle.com/) 訓練的圖片模型，上傳照片或開鏡頭即時辨識分類。純前端（HTML、CSS、vanilla JS），不需要後端，辨識在瀏覽器裡用 TensorFlow.js 執行，照片不會上傳。
 
 ## 功能
 
@@ -9,7 +9,6 @@
 - 「複製分享連結」會產生 `?model=` 網址，同學打開就直接載入同一個模型
 - 上傳照片：點選、拖曳或貼上（手機可以直接拍照）
 - 開鏡頭：即時辨識，手機可以切換前後鏡頭
-- 類別名稱含「紙、塑膠、金屬、玻璃、一般垃圾」時，會顯示對應的回收提示
 - 最高機率低於 60% 時顯示「AI 不太確定」
 
 ## 模型網址可以怎麼填

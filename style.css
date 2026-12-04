@@ -142,12 +142,10 @@ code { background: var(--bar-bg); padding: 1px 5px; border-radius: 4px; font-siz
 }
 
 .result { margin-top: 20px; }
-.top-result { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.top-result { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .top-label { font-size: 2rem; font-weight: 800; }
 .top-prob { font-size: 1.1rem; color: var(--muted); }
 .top-label.unsure { color: var(--warn); }
-
-.tip { margin: 6px 0 14px; padding: 10px 12px; border-radius: 8px; background: var(--accent-soft); }
 
 .bars { list-style: none; padding: 0; margin: 0; }
 .bars li { display: grid; grid-template-columns: 6.5em 1fr 3.5em; gap: 8px; align-items: center; margin: 6px 0; }
