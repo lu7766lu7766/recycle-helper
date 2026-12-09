@@ -70,8 +70,9 @@
     try {
       const loaded = await tmImage.load(url + 'model.json', url + 'metadata.json');
       if (token !== loadToken) return; // 載入期間又換了別的網址
-      if (model && model !== loaded && typeof model.dispose === 'function') model.dispose();
+      const previous = model;
       model = loaded;
+      if (previous && previous !== loaded) releaseModel(previous);
       modelUrl = url;
       el.url.value = url;
       store.set(STORAGE_KEY, url);
@@ -87,6 +88,19 @@
       setStatus(explainLoadError(err), 'error');
     } finally {
       if (token === loadToken) el.loadBtn.disabled = false;
+    }
+  }
+
+  /**
+   * 釋放舊模型佔用的記憶體。
+   * 不能直接呼叫 tmImage 的 model.dispose()：從網址載入的模型沒有 truncatedModel，
+   * 0.8.5 版的 dispose() 會丟出錯誤，導致換第二個模型時顯示「載入失敗」。
+   */
+  function releaseModel(m) {
+    try {
+      if (m.model && typeof m.model.dispose === 'function') m.model.dispose();
+    } catch (err) {
+      console.warn('釋放舊模型時發生錯誤（不影響新模型）', err);
     }
   }
 
